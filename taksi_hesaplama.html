@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rize Taksi Ücreti Hesaplama</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; padding:20px; }
+.container { max-width:400px; margin:auto; background:#fff; padding:20px; border-radius:10px; border:2px solid #000; }
+input, select, button { width:100%; padding:10px; margin:8px 0; }
+button { background:#000; color:#fff; cursor:pointer; border-radius:5px; }
+#sonuc { margin-top:15px; font-weight:bold; font-size:18px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Rize Taksi Ücreti Hesaplama</h2>
+
+<label>Gidilen Mesafe (KM):</label>
+<input id="km" type="number" step="0.1">
+
+<label>Bekleme Var mı?</label>
+<select id="beklemeVar" onchange="toggleBekleme()">
+  <option value="hayir">Hayır</option>
+  <option value="evet">Evet</option>
+</select>
+
+<div id="beklemeAlani" style="display:none;">
+  <label>Bekleme Süresi (Dakika):</label>
+  <input id="beklemeDakika" type="number">
+</div>
+
+<button onclick="hesapla()">Hesapla</button>
+
+<div id="sonuc"></div>
+</div>
+
+<script>
+function toggleBekleme() {
+  var secim = document.getElementById("beklemeVar").value;
+  document.getElementById("beklemeAlani").style.display = (secim === "evet") ? "block" : "none";
+}
+
+function hesapla() {
+  var km = Number(document.getElementById("km").value);
+  var beklemeVar = document.getElementById("beklemeVar").value;
+  var beklemeDakika = beklemeVar === "evet" ? Number(document.getElementById("beklemeDakika").value) : 0;
+
+  var acilis = 95;
+  var kmUcret = 35;
+  var beklemeUcret = 5;
+  var kisaMesafeMin = 130;
+
+  var mesafeTutar = km * kmUcret;
+  var beklemeTutar = beklemeDakika * beklemeUcret;
+
+  var toplam = acilis + mesafeTutar + beklemeTutar;
+
+  if (toplam < kisaMesafeMin) toplam = kisaMesafeMin;
+
+  document.getElementById("sonuc").innerHTML =
+    "Açılış: " + acilis + " ₺<br>" +
+    "Mesafe Ücreti: " + mesafeTutar.toFixed(2) + " ₺<br>" +
+    "Bekleme Ücreti: " + beklemeTutar.toFixed(2) + " ₺<br><hr>" +
+    "Toplam Fiyat: " + toplam.toFixed(2) + " ₺";
+}
+</script>
+
+</body>
+</html>
